@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SRC_SKILLS="$SCRIPT_DIR/.claude/skills"
+DEST_SKILLS="$HOME/.claude/skills"
+MCP_DIR="$SCRIPT_DIR/premiere-pro-mcp"
+
+echo "============================================================"
+echo "  Installazione Pacchetto Animazioni + Premiere Pro MCP     "
+echo "============================================================"
+echo ""
+
+# 1. Copia tutte le 25 skill in ~/.claude/skills
+mkdir -p "$DEST_SKILLS"
+count=0
+for skill_dir in "$SRC_SKILLS"/*; do
+  if [ -d "$skill_dir" ]; then
+    name="$(basename "$skill_dir")"
+    rm -rf "$DEST_SKILLS/$name"
+    cp -R "$skill_dir" "$DEST_SKILLS/$name"
+    echo "  [OK] skill: $name"
+    count=$((count + 1))
+  fi
+done
+echo ""
+echo "Installate $count skill in: $DEST_SKILLS"
+echo ""
+
+# 2. Controllo Node.js
+if ! command -v node >/dev/null 2>&1; then
+  echo "  [!] Node.js NON trovato. Scaricalo da https://nodejs.org e poi rilancia questo script."
+  exit 1
+fi
+echo "  [OK] Node.js trovato: $(node -v)"
+
+# 3. Setup Premiere Pro MCP (installa dipendenze, builda e installa il pannello CEP in Premiere Pro)
+echo ""
+echo "--- Configurazione Premiere Pro MCP ---"
+cd "$MCP_DIR"
+if [ "$(uname -s)" = "Darwin" ]; then
+  npm run setup:mac || {
+    echo "  [!] setup:mac ha restituito un avviso, provo build manuale..."
+    npm install && npm run build
+  }
+else
+  npm install && npm run build
+fi
+
+# 4. Registra il server MCP anche in Claude Code (se installato)
+if command -v claude >/dev/null 2>&1; then
+  echo ""
+  echo "--- Registrazione MCP in Claude Code ---"
+  claude mcp remove premiere_pro >/dev/null 2>&1 || true
+  claude mcp add premiere_pro \
+    -e PREMIERE_TEMP_DIR=/tmp/premiere-mcp-bridge \
+    -- node "$MCP_DIR/dist/index.js" && \
+    echo "  [OK] Server MCP 'premiere_pro' registrato in Claude Code!"
+else
+  echo ""
+  echo "  [!] Claude Code NON trovato. Installalo con:"
+  echo "      npm install -g @anthropic-ai/claude-code"
+  echo "      e poi rilancia questo script per collegare l'MCP."
+fi
+
+echo ""
+echo "============================================================"
+echo "  FATTO! Ultimo passo dentro Adobe Premiere Pro (1 volta):  "
+echo "  1. Premiere Pro > Impostazioni > Plugin > abilita         "
+echo "     'Modalita sviluppatore' (UXP) e riavvia Premiere.      "
+echo "  2. Finestra > Estensioni > MCP Bridge (CEP)               "
+echo "  3. Imposta Temp Directory: /tmp/premiere-mcp-bridge       "
+echo "  4. Clicca 'Save Configuration' poi 'Start Bridge'.        "
+echo "============================================================"
+echo "Leggi LEGGIMI-EDO.md per i prompt pronti!"

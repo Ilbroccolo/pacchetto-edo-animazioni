@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+premiere-pro-mcp/node_modules/
+premiere-pro-mcp/dist/
+*.log
