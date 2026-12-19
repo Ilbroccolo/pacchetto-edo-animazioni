@@ -1,9 +1,9 @@
 @echo off
 setlocal enabledelayedexpansion
 
-echo ============================================================
-echo   Installazione Pacchetto Animazioni + Premiere Pro MCP
-echo ============================================================
+echo ================================================================
+echo   Installazione Pacchetto Edo: ArtCraft + Premiere + Apple Kit
+echo ================================================================
 echo.
 
 set "BASE_DIR=%~dp0"
@@ -51,21 +51,33 @@ if %errorlevel%==0 (
     echo --- Registrazione MCP in Claude Code ---
     call claude mcp remove premiere_pro >nul 2>&1
     call claude mcp add premiere_pro -e "PREMIERE_TEMP_DIR=%TEMP%\premiere-mcp-bridge" -- node "%MCP_DIR%\dist\index.js"
-    echo   [OK] Server MCP 'premiere_pro' registrato in Claude Code!
+    echo   [OK] MCP 'premiere_pro' registrato in Claude Code!
+
+    set /a ac_found=0
+    for %%A in (effectcraft filmcraft anicraft vectorcraft photocraft) do (
+        where %%A-cli >nul 2>&1
+        if !errorlevel!==0 (
+            call claude mcp remove %%A >nul 2>&1
+            call claude mcp add %%A -- %%A-cli mcp
+            echo   [OK] MCP ArtCraft '%%A' registrato in Claude Code!
+            set /a ac_found+=1
+        )
+    )
+    if !ac_found!==0 (
+        echo   [i] CLI di ArtCraft non ancora trovate. Scarica ArtCraft + CLI da https://getartcraft.com
+    )
 ) else (
     echo.
     echo   [!] Claude Code NON trovato. Installalo con:
     echo       npm install -g @anthropic-ai/claude-code
-    echo       e poi rilancia questo script.
 )
 
 echo.
-echo ============================================================
-echo   FATTO! Ultimo passo dentro Adobe Premiere Pro (1 volta):
-echo   1. Finestra ^> Estensioni ^> MCP Bridge (CEP)
-echo   2. Imposta Temp Directory: %TEMP%\premiere-mcp-bridge
-echo   3. Clicca 'Save Configuration' poi 'Start Bridge'.
-echo ============================================================
-echo Leggi LEGGIMI-EDO.md per i prompt pronti!
+echo ================================================================
+echo   FATTO! Tutte le !count! skill sono installate.
+echo   - ArtCraft (EffectCraft / FilmCraft / AniCraft): https://getartcraft.com
+echo   - Premiere Pro: Finestra ^> Estensioni ^> MCP Bridge (CEP)
+echo ================================================================
+echo Leggi LEGGIMI-EDO.md per tutti i prompt pronti!
 echo.
 pause

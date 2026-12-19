@@ -1,62 +1,53 @@
-# Pacchetto Completo per Edo — Animazioni Stile Apple + After Effects + Premiere Pro MCP
+# Pacchetto Completo per Edo — ArtCraft + Premiere Pro + After Effects (Stile Apple)
 
-Ciao Edo! Questo pacchetto mette insieme **tutto in uno** (26 skill + server MCP):
-1. **After Effects 100% Modificabile (`ae-editable-project`)** — Claude genera veri progetti **After Effects (`.aep` / `.jsx`)** con testi editabili, box, frecce e keyframe separati, che poi trascini in **Premiere Pro** via **Dynamic Link** o **`.mogrt`** (Grafica Essenziale) per modificare tutto direttamente sulla timeline!
-2. **Premiere Pro MCP (`premiere-pro-mcp/`)** — collega Claude **direttamente dentro Adobe Premiere Pro** per importare clip, piazzarle sulla timeline, gestire keyframe nativi, tagli e `.mogrt`.
-3. **Estetica Stile Apple Keynote (`apple-explainer-aesthetic`)** + **Remotion / Explainer / Animated Diagrams** — per creare schemi e grafiche pulitissime (zero effetto "template AI").
+Ciao Edo! Questo pacchetto mette insieme **tutto in uno** (**34 skill + MCP**), compatibile sia con la suite gratuita open-source **ArtCraft** (EffectCraft, FilmCraft, AniCraft, VectorCraft) sia con **Adobe Premiere Pro & After Effects**!
 
 ---
 
-## Cosa c'è dentro (26 skill + MCP)
-- **`ae-editable-project`** (da `AnmolChandiok/claude-after-effects-skill`) → converte e genera animazioni in progetti **After Effects (`.aep`) 100% editabili** (livelli testo, forme, precomp, camere e keyframe) pronti per Dynamic Link / `.mogrt` in Premiere Pro.
-- **`premiere-pro-mcp/`** + 2 skill (`premiere-pro-mcp`, `edit-premiere-project`) → controllo diretto di Adobe Premiere Pro da Claude.
-- **`apple-explainer-aesthetic`** → impone l'estetica stile Apple Keynote (spazio vuoto, tipografia SF Pro/Inter, glass/matte card, focus dimming sul nodo attivo, zero gradienti neon pacchiani).
-- **`remotion-dev/skills`** (14 skill ufficiali) + **`remotion-motion-graphics`** → animazioni rapide e video trasparenti ProRes 4444.
-- **`iart-ai/explainer-video-skills`** (6 skill: `explainer-video`, `diagram-animation`, `whiteboard-animation`, `isometric-animation`, `repo-launch-video`, `wrapped-video`).
-- **`omkamal/animated-diagrams-skill`** (`animated-diagrams`) → diagrammi SVG animati con zoom/pan di camera.
+## Usarlo con ArtCraft (100% modificabile direttamente dentro l'app!)
+
+**ArtCraft** è la suite creativa open-source gratuita in Rust con:
+- **EffectCraft** → animazioni, schemi e motion graphics (come After Effects) — file `.ecproj` **100% modificabili in app**
+- **FilmCraft** → montaggio video su timeline (come Premiere Pro)
+- **AniCraft** → animazione 2D vettoriale
+- **VectorCraft** → grafiche e diagrammi vettoriali
+
+### Come scaricare e collegare ArtCraft (3 minuti)
+1. Vai su **[https://getartcraft.com](https://getartcraft.com)** e scarica **ArtCraft Launcher** (per Mac o Windows).
+2. Dal Launcher installa con 1 click **EffectCraft**, **FilmCraft** e **AniCraft** (e scarica le rispettive CLI `effectcraft-cli`, `filmcraft-cli`, `anicraft-cli` dalla pagina download di getartcraft.com per farle pilotare direttamente da Claude via MCP).
+3. Lancia il nostro installer:
+   - **Mac / Linux:** `./installa-mac-linux.sh`
+   - **Windows:** doppio click su `installa-windows.bat`
+   Lo script installa automaticamente tutte le **34 skill** (incluse tutte le skill ufficiali di ArtCraft) e **collega in automatico gli MCP di EffectCraft / FilmCraft / AniCraft** in Claude Code!
+
+### Prompt pronti per creare animazioni MODIFICABILI dentro ArtCraft
+* **Schema stile Apple modificabile in EffectCraft:**
+  > Usando le skill `effectcraft` e `apple-explainer-aesthetic`, crea un progetto EffectCraft (`.ecproj`, 1920x1080, 30fps, 15 secondi, dark mode Apple) con uno schema in 4 step: [STEP 1, STEP 2, STEP 3, STEP 4]. Crea livelli di testo veri, card arrotondate separate, frecce animate e keyframe fluidi con focus dimming, così posso aprire il progetto dentro EffectCraft e modificare testi, posizioni e tempi quando voglio.
+
+* **Animazione 2D vettoriale modificabile in AniCraft:**
+  > Usando `anicraft` e `apple-explainer-aesthetic`, crea un'animazione 2D vettoriale pulitissima di [CONCETTO] salvata come progetto modificabile in AniCraft.
+
+* **Montaggio diretto in FilmCraft:**
+  > Usando `filmcraft`, importa le mie clip e gli schemi renderizzati da EffectCraft e montali sulla timeline di FilmCraft.
 
 ---
 
-## Come farlo partire (1 volta sola)
+## Usarlo con Adobe Premiere Pro & After Effects
 
-### Passo 1 — Prerequisiti
-- **Node.js (v18+)** → https://nodejs.org (versione LTS)
-- **Claude Code** → da terminale:
-  ```bash
-  npm install -g @anthropic-ai/claude-code
-  ```
+Il pacchetto include anche tutto per Adobe:
+- **`premiere-pro-mcp/`** + 2 skill (`premiere-pro-mcp`, `edit-premiere-project`) → controlla Premiere Pro direttamente da Claude.
+- **`ae-editable-project`** → crea progetti After Effects (`.aep` / `.jsx`) 100% editabili da portare in Premiere via **Dynamic Link** o **`.mogrt`**.
+- **Remotion + Explainer + Animated Diagrams** → render rapidi in MP4 o ProRes 4444 trasparenti.
 
-### Passo 2 — Lancia l'installer automatico
-- **Su Mac / Linux:**
-  ```bash
-  ./installa-mac-linux.sh
-  ```
-- **Su Windows:** doppio click su **`installa-windows.bat`**.
+### Setup 1 volta dentro Premiere Pro
+1. *(Solo Mac)* `Premiere Pro > Impostazioni > Plugin` → abilita **Plugin UXP > Abilita modalità sviluppatore** e riavvia.
+2. `Finestra > Estensioni > MCP Bridge (CEP)` → Temp Directory `/tmp/premiere-mcp-bridge` (Mac) o `%TEMP%\premiere-mcp-bridge` (Windows) → **Save Configuration** → **Start Bridge**.
 
-Lo script installa automaticamente tutte le **26 skill** in Claude Code, compila il pannello **MCP Bridge (CEP)** di Premiere Pro e registra il server MCP `premiere_pro`.
-
-### Passo 3 — Attiva il Bridge dentro Premiere Pro (1 volta sola)
-1. *(Solo su Mac)* `Premiere Pro > Impostazioni > Plugin` → abilita **Plugin UXP > Abilita modalità sviluppatore** e riavvia Premiere Pro.
-2. In Premiere Pro apri **`Finestra > Estensioni > MCP Bridge (CEP)`**.
-3. Imposta `Temp Directory`: `/tmp/premiere-mcp-bridge` (Mac) oppure `%TEMP%\premiere-mcp-bridge` (Windows).
-4. Clicca **`Save Configuration`** → **`Start Bridge`** → **`Test Connection`**.
-
-### Passo 4 — (Per After Effects) Abilita gli script (1 volta sola)
-In After Effects: `Preferenze > Script ed espressioni` → spunta **"Consenti agli script di scrivere file e accedere alla rete"**.
-Quando Claude genera uno script `.jsx`, in After Effects fai `File > Script > Esegui file script...` (oppure Claude lo lancia direttamente su Mac) e ti ritrovi **tutti i livelli e keyframe veri già pronti**, poi salvi il `.aep` e lo trascini in Premiere Pro (Dynamic Link) o esporti come `.mogrt`!
+### Prompt pronto per After Effects → Premiere Pro
+> Usando `ae-editable-project` e `apple-explainer-aesthetic`, genera uno script After Effects (`.jsx`) che crea una composizione 1920x1080 (dark mode Apple) con uno schema in 4 step: [STEP 1..4], con livelli testo editabili, card arrotondate, frecce con Trim Paths e curve Easy Ease, così lo modifico e lo porto in Premiere Pro via Dynamic Link o `.mogrt`.
 
 ---
 
-## Prompt pronti da copiare e incollare
-
-### 1. Schema stile Apple 100% MODIFICABILE in After Effects → Premiere Pro
-> Usando `ae-editable-project` e `apple-explainer-aesthetic`, genera uno script After Effects (`.jsx`) che crea una composizione 1920x1080 a 30fps (15 secondi, dark mode Apple) con uno schema in 4 step: [STEP 1, STEP 2, STEP 3, STEP 4]. Voglio livelli di testo veri e modificabili, card arrotondate, frecce animate con Trim Paths, curve Easy Ease fluide e focus dimming sul nodo attivo, così posso modificare tutto e portarlo in Premiere Pro via Dynamic Link o `.mogrt`.
-
-### 2. Schema stile Apple rapido + inserimento diretto in Premiere Pro via MCP
-> Usando `apple-explainer-aesthetic` e `remotion-motion-graphics`, crea uno schema animato di 15 secondi (1920x1080, dark mode Apple) su [ARGOMENTO], esportalo in MP4 e piazzalo sulla mia timeline attiva di Premiere Pro al minuto `01:20` su traccia `V2`.
-
-### 3. Box / Callout TRASPARENTE sopra di te mentre parli
-> Seguendo `apple-explainer-aesthetic`, crea un box animato Apple glassmorphism con titolo "[TITOLO]" e 3 punti chiave che compaiono ogni 2 secondi. Esportalo in ProRes 4444 (`.mov`) trasparente e inseriscilo automaticamente su traccia `V2` in Premiere Pro al secondo `45`.
-
-### 4. Modifica testi / `.mogrt` direttamente sulla timeline di Premiere Pro
-> Ispeziona la sequenza aperta in Premiere Pro, trova i template `.mogrt` sulla traccia `V2` e aggiorna i testi dei capitoli con: [ELENCO CAPITOLI].
+## Prerequisiti (solo la prima volta)
+- **Node.js (v18+)** → https://nodejs.org
+- **Claude Code** → `npm install -g @anthropic-ai/claude-code`

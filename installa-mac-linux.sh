@@ -6,12 +6,12 @@ SRC_SKILLS="$SCRIPT_DIR/.claude/skills"
 DEST_SKILLS="$HOME/.claude/skills"
 MCP_DIR="$SCRIPT_DIR/premiere-pro-mcp"
 
-echo "============================================================"
-echo "  Installazione Pacchetto Animazioni + Premiere Pro MCP     "
-echo "============================================================"
+echo "================================================================"
+echo "  Installazione Pacchetto Edo: ArtCraft + Premiere + Apple Kit  "
+echo "================================================================"
 echo ""
 
-# 1. Copia tutte le 25 skill in ~/.claude/skills
+# 1. Copia tutte le 34 skill in ~/.claude/skills
 mkdir -p "$DEST_SKILLS"
 count=0
 for skill_dir in "$SRC_SKILLS"/*; do
@@ -34,7 +34,7 @@ if ! command -v node >/dev/null 2>&1; then
 fi
 echo "  [OK] Node.js trovato: $(node -v)"
 
-# 3. Setup Premiere Pro MCP (installa dipendenze, builda e installa il pannello CEP in Premiere Pro)
+# 3. Setup Premiere Pro MCP
 echo ""
 echo "--- Configurazione Premiere Pro MCP ---"
 cd "$MCP_DIR"
@@ -47,7 +47,7 @@ else
   npm install && npm run build
 fi
 
-# 4. Registra il server MCP anche in Claude Code (se installato)
+# 4. Registrazione MCP in Claude Code (Premiere Pro + ArtCraft)
 if command -v claude >/dev/null 2>&1; then
   echo ""
   echo "--- Registrazione MCP in Claude Code ---"
@@ -55,21 +55,38 @@ if command -v claude >/dev/null 2>&1; then
   claude mcp add premiere_pro \
     -e PREMIERE_TEMP_DIR=/tmp/premiere-mcp-bridge \
     -- node "$MCP_DIR/dist/index.js" && \
-    echo "  [OK] Server MCP 'premiere_pro' registrato in Claude Code!"
+    echo "  [OK] MCP 'premiere_pro' registrato in Claude Code!"
+
+  # Registra automaticamente i server MCP di ArtCraft se le CLI sono installate
+  artcraft_found=0
+  for app in effectcraft filmcraft anicraft vectorcraft photocraft; do
+    cli="${app}-cli"
+    if command -v "$cli" >/dev/null 2>&1; then
+      claude mcp remove "$app" >/dev/null 2>&1 || true
+      claude mcp add "$app" -- "$cli" mcp && \
+        echo "  [OK] MCP ArtCraft '$app' ($cli) registrato in Claude Code!"
+      artcraft_found=$((artcraft_found + 1))
+    fi
+  done
+
+  if [ "$artcraft_found" -eq 0 ]; then
+    echo "  [i] CLI di ArtCraft non ancora sul PATH (effectcraft-cli, filmcraft-cli, anicraft-cli)."
+    echo "      Scarica ArtCraft Launcher + CLI da: https://getartcraft.com"
+    echo "      Poi rilancia questo script (oppure usa Claude: le skill ArtCraft sono gia pronte!)."
+  fi
 else
   echo ""
   echo "  [!] Claude Code NON trovato. Installalo con:"
   echo "      npm install -g @anthropic-ai/claude-code"
-  echo "      e poi rilancia questo script per collegare l'MCP."
+  echo "      e poi rilancia questo script per collegare i server MCP."
 fi
 
 echo ""
-echo "============================================================"
-echo "  FATTO! Ultimo passo dentro Adobe Premiere Pro (1 volta):  "
-echo "  1. Premiere Pro > Impostazioni > Plugin > abilita         "
-echo "     'Modalita sviluppatore' (UXP) e riavvia Premiere.      "
-echo "  2. Finestra > Estensioni > MCP Bridge (CEP)               "
-echo "  3. Imposta Temp Directory: /tmp/premiere-mcp-bridge       "
-echo "  4. Clicca 'Save Configuration' poi 'Start Bridge'.        "
-echo "============================================================"
-echo "Leggi LEGGIMI-EDO.md per i prompt pronti!"
+echo "================================================================"
+echo "  FATTO! Tutte le $count skill sono installate.                 "
+echo "  - Per ArtCraft (EffectCraft / FilmCraft / AniCraft):          "
+echo "    scarica gratis da https://getartcraft.com                   "
+echo "  - Per Premiere Pro: Finestra > Estensioni > MCP Bridge (CEP)  "
+echo "    Temp Directory: /tmp/premiere-mcp-bridge -> Start Bridge    "
+echo "================================================================"
+echo "Leggi LEGGIMI-EDO.md per tutti i prompt pronti!"
