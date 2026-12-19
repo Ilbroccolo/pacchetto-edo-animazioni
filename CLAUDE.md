@@ -2,7 +2,14 @@
 
 Questo progetto integra **34 skill** in `.claude/skills/` per creare schemi e grafiche animate **stile Apple Keynote / WWDC**, completamente **modificabili direttamente dentro l'app scelta** (ArtCraft, After Effects o Premiere Pro).
 
-## Modalità disponibili
+## Regola di Default: Passa sempre da ArtCraft (EffectCraft)
+**Se l'utente chiede uno schema, una grafica animata o un'animazione senza specificare il programma, usa SEMPRE ArtCraft (`effectcraft`) come flusso predefinito:**
+1. Crea un progetto nativo **EffectCraft (`.ecproj`)** usando `effectcraft` + `apple-explainer-aesthetic` (via `effectcraft-cli` / MCP `effectcraft`).
+2. Costruisci sempre **livelli reali e modificabili** (Text Layers, Shape Layers arrotondati, frecce/tracciati animati, keyframe fluidi) così l'utente può aprire il `.ecproj` direttamente dentro **EffectCraft** e modificare testi, posizioni, colori e durate a mano.
+3. Su richiesta, esporta il render da EffectCraft (MP4 o con canale alpha) per montarlo in **FilmCraft** o **Adobe Premiere Pro**, oppure esporta `.aep`.
+*(Usa Remotion, Animated Diagrams o After Effects solo quando l'utente li richiede esplicitamente.)*
+
+## Altre modalità disponibili (solo su richiesta esplicita)
 
 ### Modalità 1 — ArtCraft 100% Modificabile in App (EffectCraft / AniCraft / FilmCraft / VectorCraft)
 Usa `effectcraft`, `anicraft`, `filmcraft`, `vectorcraft`, `artcraft` + `apple-explainer-aesthetic`:
