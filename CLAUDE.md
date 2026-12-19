@@ -1,21 +1,29 @@
-# Workspace Animazioni Stile Apple + Premiere Pro MCP
+# Workspace Animazioni Stile Apple + Premiere Pro MCP + After Effects
 
-Questo progetto integra:
-1. **25 skill** in `.claude/skills/` per creare grafiche animate e schemi **stile Apple Keynote / WWDC** + pilotare **Adobe Premiere Pro**.
-2. **Server MCP `premiere_pro`** (`premiere-pro-mcp/`) per importare clip, piazzarle sulla timeline attiva, applicare effetti/transizioni e modificare `.mogrt` direttamente dentro Premiere Pro.
+Questo progetto integra **26 skill** in `.claude/skills/` e il server MCP `premiere_pro` per creare schemi e grafiche animate **stile Apple Keynote / WWDC** in **3 modalità**, inclusa la modifica completa dei livelli in **After Effects** e **Premiere Pro**.
 
-## Flusso End-to-End (Dall'idea direttamente in Timeline)
-1. **Progetta & Anima:** Crea lo schema/grafica seguendo `apple-explainer-aesthetic` + `remotion-motion-graphics` / `explainer-video` / `animated-diagrams`.
-2. **Esporta:**
-   - Overlay trasparente sopra il video: **ProRes 4444 (`.mov`) con canale alpha** (`--codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le`).
-   - Schemi/B-roll a schermo intero: **MP4 H.264 `1920x1080` `30fps`**.
-3. **Inserisci in Premiere Pro via MCP:** Usa gli strumenti di `premiere_pro` (`premiere-pro-mcp` / `edit-premiere-project`) per importare il file renderizzato nel progetto aperto e posizionarlo sulla traccia richiesta (es. `V2`) al timecode indicato.
+## Scegli la modalità giusta per ogni richiesta
+
+### Modalità 1 — 100% Modificabile su Timeline (After Effects → Dynamic Link / `.mogrt` in Premiere Pro)
+Usa `ae-editable-project` + `apple-explainer-aesthetic`:
+- Genera uno script **ExtendScript (`.jsx`)** che costruisce dentro **After Effects** livelli reali e separati: **Text Layers editabili, Shape Layers arrotondati, frecce con Trim Paths, Easy Ease / curve bezier stile Apple, precomp pulite**.
+- Salva come progetto `.aep` (per **Dynamic Link** diretto sulla timeline di Premiere Pro) oppure esponi i controlli in **Essential Graphics** per esportare un **`.mogrt`** modificabile direttamente dentro Premiere Pro.
+- **Usa questa modalità per default** quando l'utente vuole modificare testi, box, posizioni o tempi direttamente dentro Adobe Premiere Pro / After Effects.
+
+### Modalità 2 — Controllo diretto di Premiere Pro via MCP (`premiere_pro`)
+Usa `premiere-pro-mcp` + `edit-premiere-project`:
+- Importa asset, posiziona clip sulla timeline attiva, anima proprietà native (Posizione, Scala, Opacità, Effetti, Keyframe) e modifica i parametri dei `.mogrt` già presenti in sequenza.
+
+### Modalità 3 — Render rapido video / overlay trasparente (Remotion & Animated Diagrams)
+Usa `apple-explainer-aesthetic` + `remotion-motion-graphics` / `explainer-video` / `animated-diagrams`:
+- Ideale quando vuoi velocità massima o grafiche complesse pronte al volo.
+- Esporta in **ProRes 4444 (`.mov`) con canale alpha** (overlay trasparente su `V2`) oppure **MP4 H.264 `1920x1080` `30fps`**, poi inseriscilo automaticamente in Premiere via MCP.
 
 ## Direzione Estetica Obbligatoria (Stile Apple)
-Segui sempre la skill `apple-explainer-aesthetic`:
+Segui sempre `apple-explainer-aesthetic`:
 - **Minimalismo & Aria:** Almeno 35–45% di spazio vuoto, max 1 concetto per volta, testi brevi (2–5 parole per nodo), leggibili anche da smartphone.
 - **Materiali Premium:** Dark Keynote (`#0A0A0C`, card `#16161A`, bordi `1px solid rgba(255,255,255,0.10)`) oppure Light Editoriale (`#F5F5F7`, card `#FFFFFF` con ombre ambient morbide). Max 1–2 accenti (`#2997FF` / `#0071E3`, `#30D158`, `#FF9F0A`) solo sul nodo attivo.
 - **Tipografia & Icone:** `Inter` / `SF Pro Display`, tracking stretto sui titoli (`-0.03em`), icone vettoriali pulite (stile SF Symbols / Lucide, mai emoji).
-- **Movimento Apple:** Curve fluide e solide (spring `{ damping: 200 }` o `cubic-bezier(0.22, 1, 0.36, 1)`), **focus dimming** sui nodi non attivi (`opacity: 0.28`), frecce curve disegnate progressivamente.
+- **Movimento Apple:** Curve fluide e solide (niente rimbalzi giocattolosi o interpolazioni lineari), **focus dimming** sui nodi non attivi (`opacity: 28%`), frecce curve disegnate progressivamente.
 - **Zero AI-Slop:** Vietati gradienti viola/neon generici, glow pacchiani o schermate affollate.
 - **Lingua:** Testi ed etichette sempre in **italiano**, salvo diversa richiesta.
